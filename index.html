@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>The Map Room — InkQuest</title>
+<meta name="description" content="Forty original essays on the forces reshaping the next thirty years — demography, money, machines, power, climate, meaning and the far frontier — written for readers of English, with glossary notes in English and Traditional Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12141c;
+    --ink-raised: #1a1d28;
+    --parchment: #f0ead8;
+    --mist: #b9b2a0;
+    --faded: #7d7868;
+    --gold: #c9a554;
+
+    --people:    #b06a8f;
+    --money:     #c88a3c;
+    --machines:  #7f9dc4;
+    --power:     #b8574e;
+    --earth:     #4f9a86;
+    --meaning:   #8b7ec8;
+    --frontiers: #6f93d6;
+    --bookend:   #c9a554;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { background: var(--ink) !important; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--mist);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+
+  /* ---------- Header ---------- */
+  header { text-align: center; margin-bottom: 3rem; }
+
+  .kicker {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--faded);
+    margin-bottom: 0.6rem;
+  }
+
+  .wordmark {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 3.8rem);
+    letter-spacing: 0.01em;
+    color: var(--parchment);
+    line-height: 1;
+  }
+  .wordmark .q { color: var(--gold); }
+
+  .coaching {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.95rem; font-weight: 500;
+    letter-spacing: 0.34em; text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.55rem;
+  }
+
+  /* signature: a meridian drawn across the wordmark */
+  .stroke { width: min(240px, 60vw); margin: 0.9rem auto 1rem; display: block; }
+  .stroke path, .stroke line {
+    stroke: var(--gold); stroke-width: 3; fill: none; stroke-linecap: round;
+    stroke-dasharray: 260; stroke-dashoffset: 260;
+    animation: draw 1.1s ease-out 0.2s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .tagline { font-style: italic; font-size: 1.2rem; color: var(--mist); }
+
+  .intro { margin: 2rem auto 0; max-width: 54ch; text-align: center; color: var(--mist); }
+  .intro + .intro { margin-top: 1rem; }
+
+  .progress {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--faded); margin-top: 1.75rem;
+  }
+
+  /* ---------- Section navigation ---------- */
+  .jump {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem;
+    margin: 2.5rem auto 2.75rem; padding: 1.5rem 0;
+    border-top: 1px solid rgba(240, 234, 216, 0.12);
+    border-bottom: 1px solid rgba(240, 234, 216, 0.12);
+  }
+  .jump a {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--faded); text-decoration: none;
+    padding-bottom: 2px; border-bottom: 1px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+  .jump a:hover, .jump a:focus-visible { color: var(--parchment); border-bottom-color: var(--gold); }
+
+  /* ---------- Shelf sections ---------- */
+  .shelf { scroll-margin-top: 1.5rem; }
+  .shelf + .shelf { margin-top: 3.5rem; }
+  .shelf-head { margin: 0 0 1.5rem; text-align: center; }
+  .shelf-head h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700; font-size: 1.5rem; letter-spacing: 0.02em;
+    color: var(--parchment);
+  }
+  .shelf-head .count {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--faded); margin-left: 0.6rem;
+    vertical-align: 0.35em;
+  }
+  .shelf-head p {
+    max-width: 46ch; margin: 0.5rem auto 0;
+    font-size: 0.98rem; font-style: italic; color: var(--faded); line-height: 1.55;
+  }
+
+  /* ---------- Published cards ---------- */
+  .readings { display: flex; flex-direction: column; gap: 1.25rem; list-style: none; }
+
+  .card {
+    display: block; position: relative;
+    background: var(--ink-raised);
+    border: 1px solid rgba(240, 234, 216, 0.08);
+    border-left: 6px solid var(--accent, var(--gold));
+    border-radius: 10px;
+    padding: 1.5rem 1.5rem 1.4rem 1.75rem;
+    text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateX(4px);
+    background: #1f2330;
+    border-color: rgba(240, 234, 216, 0.18);
+    border-left-color: var(--accent, var(--gold));
+  }
+  .card:focus-visible { outline: 2px solid var(--accent, var(--gold)); outline-offset: 3px; }
+
+  .eyebrow {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent, var(--gold)); margin-bottom: 0.35rem;
+  }
+
+  .card h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700; font-size: 1.6rem; line-height: 1.2;
+    color: var(--parchment); margin-bottom: 0.45rem;
+  }
+
+  .card p { color: var(--mist); font-size: 1.05rem; max-width: 50ch; }
+
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1rem; gap: 1rem;
+  }
+
+  .level {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--ink); background: var(--accent, var(--gold));
+    border-radius: 999px; padding: 0.2rem 0.75rem; white-space: nowrap;
+  }
+
+  .start {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.95rem; font-weight: 500;
+    color: var(--accent, var(--gold)); white-space: nowrap;
+  }
+  .start::after { content: " →"; transition: margin-left 0.18s ease; }
+  .card:hover .start::after { margin-left: 4px; }
+
+  /* ---------- Forthcoming rows ---------- */
+  .queue-label {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--faded); margin: 1.5rem 0 0.75rem;
+  }
+  .queue { list-style: none; border-top: 1px solid rgba(240, 234, 216, 0.08); }
+  .queue li {
+    display: grid; grid-template-columns: 3.1rem 1fr;
+    gap: 0 0.85rem; align-items: baseline;
+    padding: 0.85rem 0.25rem 0.85rem 0.6rem;
+    border-bottom: 1px solid rgba(240, 234, 216, 0.08);
+    border-left: 3px solid var(--accent, var(--gold));
+    opacity: 0.72;
+  }
+  .queue .no {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    color: var(--accent, var(--gold));
+  }
+  .queue .t {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.06rem; font-weight: 700; color: var(--parchment); line-height: 1.25;
+  }
+  .queue .a {
+    grid-column: 2; font-size: 0.98rem; color: var(--faded);
+    line-height: 1.5; margin-top: 0.2rem; max-width: 48ch;
+  }
+  .queue .flag {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); background: var(--faded);
+    border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.5rem;
+    vertical-align: 0.15em; white-space: nowrap;
+  }
+
+  .to-top {
+    display: block; text-align: center; margin-top: 1.75rem;
+    font-family: 'Fraunces', Georgia, serif; font-size: 0.78rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--faded); text-decoration: none;
+  }
+  .to-top:hover { color: var(--gold); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 4rem; text-align: center;
+    font-size: 0.92rem; color: var(--faded); line-height: 1.8;
+    border-top: 1px solid rgba(240, 234, 216, 0.12); padding-top: 2rem;
+  }
+  footer a { color: var(--mist); }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .stroke path, .stroke line { animation: none; stroke-dashoffset: 0; }
+    .card, .start::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <header>
+    <p class="kicker">InkQuest</p>
+    <h1 class="wordmark">The Map&nbsp;<span class="q">Room</span></h1>
+    <p class="coaching">Forty readings</p>
+    <svg class="stroke" viewBox="0 0 240 16" aria-hidden="true">
+      <path d="M4 11 C 50 3, 90 14, 130 8 S 210 4, 236 9" />
+    </svg>
+    <p class="tagline">Every quest begins with a map.</p>
+    <p class="intro">
+      The research and musings of a former international affairs professional,
+      still trying to make sense of a world that keeps changing faster than the briefings.
+    </p>
+    <p class="intro">
+      Forty original essays on the forces shaping the next thirty years — built from books,
+      papers and official reports, and written for readers of English. Tap any underlined
+      word for a plain meaning in English and Traditional Chinese.
+    </p>
+    <p class="progress">1 of 40 published</p>
+  </header>
+
+  <nav class="jump" aria-label="Arcs">
+    <a href="#people">I · People</a>
+    <a href="#money">II · Money</a>
+    <a href="#machines">III · Machines</a>
+    <a href="#power">IV · Power</a>
+    <a href="#earth">V · Earth</a>
+    <a href="#meaning">VI · Meaning</a>
+    <a href="#frontiers">VII · Frontiers</a>
+    <a href="#bookends">Bookends</a>
+  </nav>
+
+  <!-- ============ ARC I ============ -->
+  <section class="shelf" id="people">
+    <div class="shelf-head">
+      <h2>Arc I · People<span class="count">6</span></h2>
+      <p>Who there will be, where they will be, and who will look after them.</p>
+    </div>
+
+    <ul class="readings">
+      <li>
+        <a class="card" href="MapRoom-01-People-Empty-Cradle-Belt.html" style="--accent: var(--people);">
+          <p class="eyebrow">No. 01 · People</p>
+          <h3>The Empty Cradle Belt</h3>
+          <p>East Asia built the lowest birth rates ever recorded, faster than anywhere in
+          history. Last year the bottom of the world table quietly changed hands — and the
+          reason is not what the subsidies assumed.</p>
+          <div class="card-foot">
+            <span class="level">B2–C1 · ~1,050 words</span>
+            <span class="start">Read the essay</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--people);">
+      <li><span class="no">No. 02</span><span class="t">Europe's Migration Bargain</span><p class="a">Europe solved the same arithmetic with immigration, and is now paying the political bill for it.</p></li>
+      <li><span class="no">No. 03</span><span class="t">Africa's Young Billion</span><p class="a">By 2050 one person in four is African, and almost no institution is built for that.</p></li>
+      <li><span class="no">No. 04</span><span class="t">Living Alone Together</span><p class="a">The single-person household and the new architecture of loneliness.</p></li>
+      <li><span class="no">No. 05</span><span class="t">Who Will Care for the Carers?</span><p class="a">Migrant caregiving, long-term care insurance, and the elder cliff ahead.</p></li>
+      <li><span class="no">No. 06</span><span class="t">Love in the Age of Algorithms</span><p class="a">What happens to intimacy once matching is optimized.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ ARC II ============ -->
+  <section class="shelf" id="money">
+    <div class="shelf-head">
+      <h2>Arc II · Money<span class="count">6</span></h2>
+      <p>Where work goes, where value settles, and who sets the terms.</p>
+    </div>
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--money);">
+      <li><span class="no">No. 07</span><span class="t">The Job That Cannot Be Automated</span><p class="a">What the labor economists actually predict, versus what the headlines say.</p></li>
+      <li><span class="no">No. 08</span><span class="t">Who Gets the Factories Next</span><p class="a">Whether the East Asian development model still works when the robots arrive early.</p></li>
+      <li><span class="no">No. 09</span><span class="t">Silicon Shield or Silicon Trap?</span><p class="a">The semiconductor concentration debate, argued honestly from both sides.</p></li>
+      <li><span class="no">No. 10</span><span class="t">The Dollar's Long Shadow</span><p class="a">Sanctions as the main instrument of American power — and how real the de-dollarization talk is.</p></li>
+      <li><span class="no">No. 11</span><span class="t">After Growth</span><p class="a">The economics of a shrinking population, and what replaces the growth assumption.</p></li>
+      <li><span class="no">No. 12</span><span class="t">The Portfolio Life at Fifty</span><p class="a">Second careers and the collapse of the linear résumé.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ ARC III ============ -->
+  <section class="shelf" id="machines">
+    <div class="shelf-head">
+      <h2>Arc III · Machines<span class="count">5</span></h2>
+      <p>What the machines take, what they leave, and who writes their rules.</p>
+    </div>
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--machines);">
+      <li><span class="no">No. 13</span><span class="t">What Machine Translation Did Not Kill</span><p class="a">The surviving core of human interpretation, and what it reveals about all knowledge work.</p></li>
+      <li><span class="no">No. 14</span><span class="t">Brussels Writes the Rules</span><p class="a">America builds it, Europe regulates it, everyone else complies — for now.</p></li>
+      <li><span class="no">No. 15</span><span class="t">The Cram School and the Chatbot</span><p class="a">Where AI tutoring collides with East Asia's exam culture.</p></li>
+      <li><span class="no">No. 16</span><span class="t">Reading After Screens</span><p class="a">The evidence on deep reading and attention, and what schools are quietly abandoning.</p></li>
+      <li><span class="no">No. 17</span><span class="t">Whose Model Speaks Chinese?</span><p class="a">Language, culture and power inside the training data.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ ARC IV ============ -->
+  <section class="shelf" id="power">
+    <div class="shelf-head">
+      <h2>Arc IV · Power<span class="count">7</span></h2>
+      <p>The institutions that are failing, the rules that are fraying, and the seats at the table.</p>
+    </div>
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--power);">
+      <li><span class="no">No. 18</span><span class="t">The Referee Nobody Trusts</span><p class="a">The WTO's appellate crisis and the return of raw trade power.</p></li>
+      <li><span class="no">No. 19</span><span class="t">Pandemic Treaty, Second Draft</span><p class="a">What the WHO reform fight says about sovereignty after COVID.</p></li>
+      <li><span class="no">No. 20</span><span class="t">Russia After the War</span><p class="a">A state reorganized around a war economy, shrinking and sanctioned indefinitely.</p></li>
+      <li><span class="no">No. 21</span><span class="t">The Nuclear Question Reopens</span><p class="a">Iran, Korea, Japan, and the quiet erosion of extended deterrence.</p></li>
+      <li><span class="no">No. 22</span><span class="t">Grey Zone</span><p class="a">Cables, sandbanks, coast guards, and conflict below the threshold of war.</p></li>
+      <li><span class="no">No. 23</span><span class="t">Democracy's Middle Age</span><p class="a">The global backsliding literature — and the counter-evidence.</p></li>
+      <li><span class="no">No. 24</span><span class="t">A Seat at No Table</span><p class="a">International participation for a state that isn't one.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ ARC V ============ -->
+  <section class="shelf" id="earth">
+    <div class="shelf-head">
+      <h2>Arc V · Earth<span class="count">6</span></h2>
+      <p>Energy, water, food and heat — the constraints that do not negotiate.</p>
+    </div>
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--earth);">
+      <li><span class="no">No. 25</span><span class="t">The Island That Runs on Imports</span><p class="a">Energy security arithmetic for a place with days, not months, of storage.</p></li>
+      <li><span class="no">No. 26</span><span class="t">The Gulf's Bet on After-Oil</span><p class="a">Sovereign wealth, data centers in the desert, and hedging between Washington and Beijing.</p></li>
+      <li><span class="no">No. 27</span><span class="t">Latin America's Green Minerals</span><p class="a">Lithium, copper, the Amazon, and whether the resource curse breaks this time.</p></li>
+      <li><span class="no">No. 28</span><span class="t">Adaptation Is the New Mitigation</span><p class="a">What the IPCC's later chapters say that the headlines skip.</p></li>
+      <li><span class="no">No. 29</span><span class="t">Rice, Rain, and Chips</span><p class="a">Water allocation between farms and fabs in a drying climate.</p></li>
+      <li><span class="no">No. 30</span><span class="t">Protein 2050</span><p class="a">From lab meat to insects to simply eating less.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ ARC VI ============ -->
+  <section class="shelf" id="meaning">
+    <div class="shelf-head">
+      <h2>Arc VI · Meaning<span class="count">5</span></h2>
+      <p>What people believe, what they watch, and what they reach for when the ground moves.</p>
+    </div>
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--meaning);">
+      <li><span class="no">No. 31</span><span class="t">Folk Religion Doesn't Die, It Migrates</span><p class="a">Temple culture, pilgrimage, and modernization theory's failed prediction.</p></li>
+      <li><span class="no">No. 32</span><span class="t">America's Religious Recession</span><p class="a">The fastest secularization in the developed world, beside its loudest religious politics.</p></li>
+      <li><span class="no">No. 33</span><span class="t">The Search for Meaning in a Secular Age</span><p class="a">Mindfulness industries and the therapeutic replacement of religion.</p></li>
+      <li><span class="no">No. 34</span><span class="t">Attention Is the Product</span><p class="a">The economics of entertainment when there is more content than time.</p></li>
+      <li><span class="no">No. 35</span><span class="t">What the Ancients Knew About Uncertainty</span><p class="a">Stoicism, Zhuangzi, and the modern appetite for old wisdom.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ ARC VII ============ -->
+  <section class="shelf" id="frontiers">
+    <div class="shelf-head">
+      <h2>Arc VII · Frontiers<span class="count">4</span></h2>
+      <p>The long horizon — orbit, other worlds, longer lives, and thinking past our own.</p>
+    </div>
+    <p class="queue-label">Forthcoming in this arc</p>
+    <ul class="queue" style="--accent: var(--frontiers);">
+      <li><span class="no">No. 36</span><span class="t">The Cheap Rocket Changed Everything</span><p class="a">Launch costs, satellite constellations, and orbit as infrastructure.</p></li>
+      <li><span class="no">No. 37</span><span class="t">Are We Alone? The Question Got Better</span><p class="a">Exoplanets, biosignatures, and what would even count as evidence.</p></li>
+      <li><span class="no">No. 38</span><span class="t">Longevity, Honestly</span><p class="a">Separating the aging science from the supplement industry.</p></li>
+      <li><span class="no">No. 39</span><span class="t">The Hundred-Year Question</span><p class="a">How societies think about the long term, and why they usually don't.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ BOOKENDS ============ -->
+  <section class="shelf" id="bookends">
+    <div class="shelf-head">
+      <h2>Bookends<span class="count">2</span></h2>
+      <p>A door at the front and a window at the back. Both written last.</p>
+    </div>
+    <p class="queue-label">To come</p>
+    <ul class="queue" style="--accent: var(--bookend);">
+      <li><span class="no">No. 00</span><span class="t">Reading the Map<span class="flag">Doorway</span></span><p class="a">Routes through the collection for different readers — the Taiwan thread, the machine thread, the forty-minute visit.</p></li>
+      <li><span class="no">No. 40</span><span class="t">The Whole Board<span class="flag">Capstone</span></span><p class="a">What is already locked in, what is genuinely contested, what is still wide open — and three plausible worlds in 2050.</p></li>
+    </ul>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <footer>
+    <p>© 2026 Wen-Hung Fang · InkQuest English Coaching. All rights reserved.</p>
+    <p>Essays are original. Books, papers and reports are cited as sources; copyright remains with the original publishers.</p>
+  </footer>
+
+</div>
+</body>
+</html>

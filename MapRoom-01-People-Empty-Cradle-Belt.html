@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>The Map Room No. 01 — The Empty Cradle Belt — InkQuest</title>
+<style>
+  :root{
+    --paper:#F6F2E9; --panel:#FFFFFF; --ink:#1E1B16; --soft-ink:#4A453B; --rule:#DED6C4;
+    --accent:#1F4E6B; --accent-deep:#123549;
+    --word:#0E7C86; --word-soft:#D9EDEF;
+    --phrase:#8A5AA8; --phrase-soft:#EDE2F3;
+    --gram:#3F7D54;  --gram-soft:#DDEEE2;
+    --cult:#B8863B;  --cult-soft:#F0E4C9;
+    --gl-line:#9C907A; --gl-line-hover:#5F5849;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Songti TC","Noto Serif TC",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    --han:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;background:var(--paper)}
+  html,body{background:var(--paper)!important}
+  body{margin:0;background:var(--paper)!important;color:var(--ink)!important;font-family:var(--serif);line-height:1.72;
+    font-size:19px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+
+  .masthead{border-bottom:2px solid var(--ink);margin-top:26px;padding-bottom:10px;display:flex;align-items:center;gap:12px}
+  .masthead .brand{font-family:var(--sans);font-weight:800;letter-spacing:.02em;font-size:15px}
+  .masthead .brand span{color:var(--accent)}
+  .masthead .sec{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft-ink);margin-left:auto}
+
+  header.article{margin:30px 0 6px}
+  .kicker{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-height:1.08;font-size:40px;margin:0 0 16px}
+  .deck{font-size:21px;line-height:1.5;color:var(--soft-ink);font-style:italic;margin:0 0 20px}
+  .byline{font-family:var(--sans);font-size:12.5px;color:var(--soft-ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:11px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .byline b{color:var(--ink);font-weight:700}
+  .byline .dot{color:var(--accent)}
+
+  article{margin-top:26px}
+  article p{margin:0 0 20px}
+  .lead::first-letter{font-family:var(--sans);font-weight:800;float:left;font-size:64px;line-height:.82;padding:6px 10px 0 0;color:var(--accent)}
+  h2{font-family:var(--sans);font-weight:800;font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);
+    margin:36px 0 14px;padding-top:18px;border-top:1px solid var(--rule);display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"◈";color:var(--accent);font-size:12px}
+  .pull{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.35;color:var(--accent-deep);
+    border-left:4px solid var(--accent);padding:6px 0 6px 20px;margin:30px 0}
+
+  .gl{cursor:pointer;border-bottom:1.5px dotted var(--gl-line);transition:background .12s,border-color .12s}
+  .gl:hover,.gl[aria-expanded="true"]{background:rgba(30,27,22,.06);border-bottom-color:var(--gl-line-hover)}
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+  #pop{position:absolute;z-index:50;max-width:350px;background:var(--ink);color:#F3EEE3;border-radius:12px;
+    padding:15px 17px;box-shadow:0 18px 40px -12px rgba(30,27,22,.55);display:none;font-family:var(--sans)}
+  #pop.show{display:block}
+  #pop .tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:5px;margin-bottom:8px}
+  #pop .tag.v{background:#5FC6D0;color:#04333a} #pop .tag.p{background:#C79EE0;color:#3a1f4a}
+  #pop .tag.c{background:#8FCBA1;color:#123521} #pop .tag.f{background:var(--cult);color:#2b1f08}
+  #pop .h{font-weight:800;font-size:15.5px;letter-spacing:-.01em;color:#fff;margin-bottom:2px}
+  #pop .zh{font-family:var(--han);font-size:14px;color:#E7C58A;margin-bottom:9px;font-weight:600}
+  #pop .d{font-size:13.5px;line-height:1.58;color:#DCD6C9}
+  #pop .lvl{display:inline-block;margin-top:9px;font-size:10.5px;font-weight:700;color:#A9A296;letter-spacing:.06em}
+  #pop .arrow{position:absolute;width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+  #pop .close{position:absolute;top:8px;right:10px;background:none;border:0;color:#9a948a;font-size:18px;cursor:pointer;line-height:1;display:none}
+  #scrim{position:fixed;inset:0;z-index:40;display:none} #scrim.show{display:block}
+
+  .bank{margin:46px 0 0;border-top:2px solid var(--ink);padding-top:8px}
+  .bank .bankhead{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft-ink);margin:16px 0 18px}
+  .wbhead{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+  .wbhead .pip{width:10px;height:10px;border-radius:3px;flex:none}
+  .wbhead.v{color:#0d6870} .wbhead.v .pip{background:var(--word)}
+  .wbhead.p{color:#6E4488} .wbhead.p .pip{background:var(--phrase)}
+  .wbhead.c{color:#2f6042} .wbhead.c .pip{background:var(--gram)}
+  .wbhead.f{color:#8a6420} .wbhead.f .pip{background:var(--cult)}
+  .wbhead .n{margin-left:auto;font-weight:600;color:var(--soft-ink);letter-spacing:0;text-transform:none;font-size:12px}
+  .wordbank{columns:2;column-gap:26px}
+  @media(max-width:560px){.wordbank{columns:1}}
+  .wordbank .wb{break-inside:avoid;margin:0 0 13px;font-size:14.5px;line-height:1.42}
+  .wordbank .wb .t{font-family:var(--sans);font-weight:700}
+  .wordbank .wb .z{font-family:var(--han);color:var(--accent-deep);font-size:14px}
+  .wordbank .wb .x{display:block;color:var(--soft-ink);font-size:13px;margin-top:2px}
+
+  .sources{margin:44px 0 0;border-top:1px solid var(--rule);padding-top:6px;font-size:14.5px;line-height:1.6;color:var(--soft-ink)}
+  .sources .srchead{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft-ink);margin:14px 0 12px}
+  .sources p{margin:0 0 11px}
+  .sources b{font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep)}
+  .sources .note{background:rgba(31,78,107,.06);border-left:3px solid var(--accent);padding:11px 14px;font-size:13.5px;margin-top:14px}
+  footer{margin:46px 0 60px;border-top:2px solid var(--ink);padding-top:14px;font-family:var(--sans);font-size:12px;color:var(--soft-ink);line-height:1.6}
+  footer .strong{color:var(--ink);font-weight:700} footer a{color:var(--accent-deep)} footer .han{font-family:var(--han)}
+
+  @media(max-width:600px){
+    body{font-size:18px} h1{font-size:31px} .deck{font-size:18px}
+    #pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;max-width:none;border-radius:16px 16px 0 0;padding:20px 20px 26px}
+    #pop .arrow{display:none} #pop .close{display:block}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <span class="brand">Ink<span>Quest</span> &middot; The Map Room</span>
+    <span class="sec">Arc I &middot; People</span>
+  </div>
+
+  <header class="article">
+    <div class="kicker">The Map Room &middot; No. 01 &middot; People</div>
+    <h1>The Empty Cradle Belt</h1>
+    <p class="deck">East Asia built the lowest birth rates ever recorded, faster than anywhere in history. Last year the bottom of the world table quietly changed hands &mdash; and the reason is not what the subsidies assumed.</p>
+    <div class="byline"><span>InkQuest &middot; The Map Room</span><span class="dot">&#9670;</span><span><b>Arc I</b> &middot; People</span><span class="dot">&#9670;</span><span>Level B2&ndash;C1</span><span class="dot">&#9670;</span><span>~7 min read</span></div>
+  </header>
+
+  <article>
+    <p class="lead">Somewhere in Taiwan a baby is born about every five minutes. Somewhere else, about every two and a half minutes, someone dies. Run both clocks for a full year and you get the 2025 ledger: 107,812 births, 200,268 deaths. Nearly two funerals for every first birthday.</p>
+
+    <p>Those numbers are not a projection. Projections can be argued with &mdash; you can quarrel with the assumptions, pick a different variant, wait for the next revision. These already happened. This is the household registration office counting people who arrived and people who stopped.</p>
+
+    <h2>One belt, six economies</h2>
+
+    <p>Taiwan is not an outlier. It is the current low point of a band running from Tokyo down to Singapore, and every economy along it has fallen below replacement level &mdash; the total fertility rate of roughly 2.1 children per woman that holds a population steady without migration. Japan, at around 1.15, looks almost fertile by comparison. Hong Kong, Macau and Singapore all sit under one. China slipped below replacement in the early 1990s and has been falling since.</p>
+
+    <p>What makes the belt remarkable is the speed. Taiwan's total fertility rate stood above five in the early 1960s and dropped under replacement by the mid-1980s: an entire demographic transition inside one working life. Ask anyone here in their seventies. They were born into large families, raised small ones, and now live in a country where 20.06 percent of the population is over sixty-five. Taiwan crossed that line during 2025 and became, by the WHO's threshold, a super-aged society.</p>
+
+    <h2>The number that moved</h2>
+
+    <p>Here is the part that surprised me. For years South Korea held the bottom of the world table, and the story never changed: another record low, another round of alarm, another emergency committee. Then it stopped. Korea's rate fell to 0.72 in 2023, rose to 0.75 in 2024, and reached 0.80 in 2025 &mdash; about 255,000 births, up by 16,000, the steepest rise since 2010.</p>
+
+    <p>Taiwan went the other way. Our total fertility rate hit 0.695 in 2025. Births fell by a fifth in a single year, from 134,856 to 107,812 &mdash; the largest one-year drop on record and the tenth consecutive annual decline. Without much notice, the bottom of the table changed hands.</p>
+
+    <p>The Premier noticed. In April he told the Legislative Yuan that Taiwan has to lift its birth rate the way Korea has, and named the problem a matter of national security. Which raises the obvious question. What did Korea actually do?</p>
+
+    <div class="pull">Two deaths for every birth is not a forecast. It is a receipt.</div>
+
+    <h2>What the money did not buy</h2>
+
+    <p>Not what it paid for, apparently. Across two decades Korea pushed the equivalent of hundreds of billions of US dollars into cash allowances, childcare, housing loans and fertility treatment, and the rate fell through all of it. Taiwan's baby bonus tells the same story on a smaller budget. Every government in the belt has now run the experiment, and the experiment has a result: you cannot buy a birth rate.</p>
+
+    <p>The research has been pointing somewhere else for twenty-five years. Peter McDonald's gender equity thesis holds that fertility collapses in precisely those societies that hand women equal access to education and paid work while leaving the household and the workplace unreformed. A woman is treated as an equal until she has a child, at which point she is treated as a mother, and she can see the trade coming. Mary Brinton's fieldwork in Japan points at norms rather than preferences: young people are not refusing families, they are failing to reach the conditions they believe a family requires. Lan Pei-Chia's work on Taiwanese parenting describes the local version, in which raising a child has become a competitive project with no defined finish line.</p>
+
+    <p>Put plainly, the binding constraint is not the price of a baby. It is the price of a life with room for one.</p>
+
+    <h2>So what happened in Korea</h2>
+
+    <p>Something less flattering to policy than the headlines imply. Marriages rebounded after the pandemic postponed them, and in Korea marriage still comes before children, with a lag of a year or two. At the same time an unusually large cohort moved through its thirties &mdash; the children of Korea's own baby boom, an echo arriving on schedule. Policy helped at the margins. Demography did the heavy lifting.</p>
+
+    <p>That should temper the enthusiasm here. Taiwan's echo has already passed through. And our 2025 collapse comes with a ready excuse: 2024 was a Year of the Dragon, 2025 a snake year, and Taiwanese parents still time births to the zodiac. Look closer and the excuse falls apart. The dragon-year bump never came. 2024 produced fewer babies than 2023, which produced fewer than 2022. When even a dragon cannot lift the number, the zodiac has stopped being the story.</p>
+
+    <h2>The part that is already locked</h2>
+
+    <p>Suppose a miracle. Suppose the fertility rate jumped to 2.1 tomorrow morning and held there forever. Taiwan's population would still shrink for decades, because the women who would have to bear those children have already been born, and there are not enough of them. Demographers call this population momentum, and it is the reason the next thirty years are less uncertain than they look. The people who will be forty in 2060 are in kindergarten now, and we can count them.</p>
+
+    <p>Under the National Development Council's medium variant, the population is projected to fall from 23.40 million in 2024 to 14.97 million in 2070 &mdash; 8.44 million fewer people, with the working-age population taking the deepest cut of all.</p>
+
+    <h2>Living inside the arithmetic</h2>
+
+    <p>I have stopped finding the crisis vocabulary useful. Crisis implies an event, something that arrives and then resolves. This is not an event. Elementary schools consolidate, universities close departments, and the buildings get repurposed one by one. Recruiters compete for the same shrinking pool of twenty-two-year-olds. Care work quietly becomes the country's largest growth industry. None of that is coming. It is the description of an ordinary Tuesday.</p>
+
+    <p>So the useful question is not how to reverse it, since nobody anywhere has managed that, but what a good version of it looks like. A smaller Taiwan is not automatically a poorer or sadder one. It is only guaranteed to be an older one, and the difference between those two outcomes is the whole argument of the next thirty years.</p>
+  </article>
+
+  <div class="sources">
+    <div class="srchead">Sources &amp; further reading</div>
+    <p><b>Data.</b> Ministry of the Interior, Department of Household Registration, 2025 annual statistics (released 9 January 2026). National Development Council, <em>Population Projections for the Republic of China (Taiwan), 2024&ndash;2070</em>. Statistics Korea, 2025 preliminary vital statistics. UN DESA, <em>World Population Prospects 2024</em>.</p>
+    <p><b>Books.</b> Peter McDonald, "Gender Equity in Theories of Fertility Transition" (2000). Mary C. Brinton, <em>Lost in Transition</em> (2011). Lan Pei-Chia 藍佩嘉, <em>Raising Global Families</em> / 《拚教養》(2018/2019). Jennifer D. Sciubba, <em>8 Billion and Counting</em> (2022). Darrell Bricker &amp; John Ibbitson, <em>Empty Planet</em> (2019).</p>
+    <p><b>Papers.</b> Raymo, Park, Xie &amp; Yeung, "Marriage and Family in East Asia," <em>Annual Review of Sociology</em> (2015).</p>
+    <p class="note"><b>Data note.</b> The NDC's projection round is revised every two years; the next edition was scheduled for August 2026 and had not been published when this article went up. Figures here follow the 2024&ndash;2070 report, which remains the standing edition. UN DESA has postponed the next <em>World Population Prospects</em> revision from 2026 to 2027.</p>
+  </div>
+
+  <div class="bank">
+    <div class="bankhead">Word bank &middot; 詞彙表</div>
+    <div id="wordbank"></div>
+  </div>
+
+  <footer><span class="strong">An original InkQuest reading</span> &mdash; No. 01 of <em>The Map Room</em>, a thirty-part series on the forces reshaping the next thirty years. <br><span class="strong">For internal, non-commercial classroom study only. 僅供校內教學參考之用。</span></footer>
+</div>
+
+<div id="pop" role="dialog" aria-live="polite">
+  <button class="close" id="popclose" aria-label="Close">&times;</button>
+  <span class="tag" id="pop-tag"></span>
+  <div class="h" id="pop-h"></div>
+  <div class="zh" id="pop-zh"></div>
+  <div class="d" id="pop-d"></div>
+  <div class="lvl" id="pop-lvl"></div>
+  <div class="arrow" id="pop-arrow"></div>
+</div>
+<div id="scrim"></div>
+
+<script>
+var VOCAB = {"ledger": ["a record of what came in and what went out — here, of births and deaths", "帳本、收支紀錄:此處指出生與死亡的年度總帳", "v", "C1"], "funerals": ["ceremonies held for someone who has died", "喪禮、告別式", "v", "B1"], "projection": ["a calculated estimate of what will happen, based on stated assumptions", "推估、預測值:根據明確假設算出的未來估計", "v", "B2"], "projections": ["plural of projection — the estimates themselves, as opposed to counted facts", "推估值(複數):相對於已清點的事實,這些只是估計", "v", "B2"], "quarrel with": ["to dispute or take issue with something — not an argument between people", "對…提出異議、質疑:此處不是人與人吵架", "p", "C1"], "variant": ["one of several versions of a projection, using different assumptions", "推估變異數、方案版本:同一份推估的不同假設版本", "v", "C1"], "outlier": ["a case that sits far outside the normal range", "異例、離群值:遠離常態範圍的個案", "v", "C1"], "band": ["a long strip of territory — here a zone of countries, not a music group or a ring", "地帶、帶狀區域:此處指國家連成的一片區域,不是樂團也不是環", "v", "B2"], "belt": ["a region sharing one characteristic, stretched across a map — as in 'the rust belt'", "地帶:地圖上具有共同特徵的區域,如「鏽帶」;不是腰帶", "v", "B2"], "replacement level": ["the fertility rate, about 2.1, that keeps a population the same size", "替代水準:約2.1的生育率,人口可維持不增不減", "p", "C1"], "replacement": ["the level at which each generation exactly replaces the one before", "替代(水準):每一代剛好接替上一代的人數", "v", "C1"], "total fertility rate": ["the average number of children a woman is expected to have in her lifetime", "總生育率:一名女性一生預期生育的子女數", "p", "C1"], "fertility": ["the rate at which children are born in a population — the demographic term, not a medical one", "生育(率):人口學用語,指群體的生育水準,非個人醫學狀況", "v", "B2"], "fertile": ["able to produce offspring — here used with irony, since 1.15 is still far below replacement", "有生育力的:此處帶反諷,1.15其實遠低於替代水準", "v", "B2"], "fertility treatment": ["medical help for people who cannot conceive naturally", "不孕治療、人工生殖", "p", "B2"], "birth rate": ["how many babies are born, relative to the population", "出生率", "p", "B1"], "subsidies": ["money paid by government to encourage people to do something", "補助款、津貼:政府為鼓勵特定行為而給付的金錢", "v", "B2"], "migration": ["people moving into or out of a country to live", "遷徙、移入移出", "v", "B2"], "threshold": ["the exact point at which something officially begins to count", "門檻:正式認定成立的臨界點", "v", "B2"], "sit": ["to be at a particular level or figure — used of numbers, not people", "位於、處於(某數值):用於數字,不是坐下", "v", "B2"], "stood": ["was at a particular figure at a particular time — past tense of this same numerical 'stand'", "當時為(某數值):同樣是數字用法的過去式", "v", "B2"], "hit": ["to reach a particular figure, usually a striking one", "達到(某數值):通常指觸及引人注目的數字", "v", "B2"], "slipped": ["moved downward gradually and quietly", "滑落:緩慢而不引人注意地下降", "v", "B2"], "shrink": ["to become smaller in size or number", "縮減、變小", "v", "B1"], "steepest": ["the sharpest, most sudden — describing a rise or fall on a graph", "最陡的:形容圖表上升降幅度最劇烈", "v", "B2"], "demographic transition": ["the historical shift from high birth and death rates to low ones", "人口轉型:由高出生高死亡轉向低出生低死亡的歷史過程", "p", "C1"], "demography": ["the study of populations — and, loosely, the population forces themselves", "人口學;引申指人口結構本身的力量", "v", "C1"], "demographers": ["specialists who study population change", "人口學者", "v", "C1"], "super-aged society": ["a society where 20% or more of people are 65+ — the scale runs 7% ageing, 14% aged, 20% super-aged", "超高齡社會:65歲以上占20%以上;分級為7%高齡化、14%高齡、20%超高齡", "f", "C1"], "household registration": ["the government office that records births, deaths, marriages and addresses", "戶政(事務所):登記出生、死亡、婚姻與戶籍的機關", "f", "B2"], "table": ["a ranked list of figures — 'the bottom of the table' means last place", "排行表、統計表:「墊底」即排名最後", "v", "B2"], "run": ["to carry out or operate something over a period", "執行、跑一遍(某個過程或實驗)", "v", "B2"], "record low": ["the lowest figure ever measured", "歷史新低", "p", "B2"], "on record": ["among all the figures ever recorded", "有紀錄以來", "p", "B2"], "consecutive": ["following one after another with no gap", "連續的(不間斷)", "v", "B2"], "alarm": ["public anxiety and warning — not the device that wakes you", "警訊、恐慌情緒:不是鬧鐘", "v", "B2"], "changed hands": ["passed from one holder to another", "易主、換人接手", "p", "C1"], "Premier": ["the head of the Cabinet — in Taiwan, the Premier of the Executive Yuan 行政院長", "行政院長:內閣首長", "f", "B2"], "Legislative Yuan": ["Taiwan's parliament, where the Premier answers questions from lawmakers", "立法院:行政院長須到院備詢", "f", "B2"], "named": ["to formally identify something as being a particular thing", "定調、指認為:正式把某事界定為某種性質", "v", "C1"], "national security": ["framing an issue as a threat to the survival of the state, not merely a social problem", "國家安全:將議題定位為攸關國家存亡,而非單純社會問題", "f", "B2"], "baby bonus": ["a cash payment from government for having a child", "生育津貼、生育補助", "f", "B2"], "allowances": ["regular sums of money paid to help with a specific cost", "津貼:為特定支出定期發放的補助", "v", "B2"], "pushed": ["to direct money or effort into something in large amounts", "大量投入(資金或資源)", "v", "B2"], "apparently": ["seemingly, judging by the evidence — often signals mild irony", "看來、顯然:常帶輕微反諷", "v", "B2"], "holds that": ["argues or maintains that — the standard verb for stating a theory's claim", "主張:陳述某一理論觀點的標準用法", "p", "C1"], "holds": ["keeps something at a steady level", "維持、穩住(在某水準)", "v", "B2"], "held": ["occupied a position, or stayed at a level — both senses appear here", "占據(名次);或維持在(某水準):本文兩義皆出現", "v", "B2"], "steady": ["unchanging in level, neither rising nor falling", "穩定不變的:不升不降", "v", "B2"], "gender equity": ["fairness between men and women in what they are actually able to do, not only in what the law permits", "性別平權:重點在實質可行機會的公平,不只是法律上的平等", "p", "C1"], "collapses": ["falls suddenly and completely — verb form", "崩跌(動詞):突然且徹底地下墜", "v", "C1"], "collapse": ["a sudden and complete fall — noun form", "崩跌(名詞)", "v", "B2"], "trade": ["an exchange in which you give up one thing to get another", "取捨、交換條件:得到一樣就得放棄另一樣", "v", "C1"], "at which point": ["and at that exact moment — a formal connector linking a moment to what follows", "屆時、到那一刻:正式的連接用法", "c", "C1"], "norms": ["the unwritten rules a society expects people to follow", "社會規範:不成文但眾人依循的期待", "v", "B2"], "preferences": ["what people would personally choose if nothing stood in the way", "個人偏好:若無阻礙時真正想要的選擇", "v", "B2"], "finish line": ["the point at which something is finally complete", "終點線:事情終於完成的那一點", "p", "B2"], "binding constraint": ["the one limit that actually stops you — remove it and things move", "關鍵限制因素:真正卡住的那一項,解除後局面才會動", "p", "C2"], "unreformed": ["not changed, while everything around it has changed", "未改革的:周遭都變了,它沒變", "v", "C2"], "room for one": ["enough space and capacity in a life for a child", "容得下一個孩子的餘裕", "p", "C1"], "flattering": ["making someone or something look better than it deserves", "溢美的、給面子的:讓對象顯得比實際更好", "v", "C1"], "implies": ["suggests something without saying it directly", "暗示、意味著", "v", "B2"], "rebounded": ["rose again after falling", "回升、反彈", "v", "B2"], "lag": ["a delay between one event and the effect that follows it", "時間落差、遞延:兩事件之間的時間差", "v", "C1"], "cohort": ["a group of people born in the same period, tracked together through life", "世代、同齡群:同一時期出生、被一起追蹤的人群", "v", "C1"], "echo": ["a later, smaller repeat of an earlier population wave", "回聲世代:先前人口高峰在下一代的較小重現", "v", "C1"], "on schedule": ["arriving at the expected time, as predicted", "如期、按時抵達", "p", "B2"], "at the margins": ["only at the edges, in small amounts — not at the center of the outcome", "在邊緣、影響有限:並非決定性因素", "p", "C1"], "heavy lifting": ["the hard, decisive part of the work", "真正吃重的部分、關鍵苦工", "p", "C1"], "temper": ["to make something less extreme — here, to cool down optimism", "節制、緩和:此處指為樂觀降溫", "v", "C1"], "passed through": ["moved through a stage and out the other side, and will not return", "通過並過去了:走完該階段,不會再來", "p", "B2"], "ready excuse": ["an explanation that is conveniently available — 'ready' here means close at hand, not prepared", "現成的藉口:ready 指唾手可得,而非「準備好」", "p", "C1"], "zodiac": ["the twelve-animal cycle that still shapes when many families choose to have children", "生肖:十二年一輪,至今仍影響許多家庭的生育時機", "f", "B2"], "Year of the Dragon": ["traditionally the most desirable birth year, usually producing a bump in births", "龍年:傳統上最受歡迎的生年,通常帶動出生數上升", "f", "B1"], "bump": ["a short temporary rise in a figure, followed by a return to the trend", "短暫的上升、小高峰:數字暫時抬升後回歸原趨勢", "v", "B2"], "lift": ["to raise a number or level", "拉抬、提高(數字或水準)", "v", "B2"], "story": ["the real explanation behind the figures — 'that is not the story' means it is not the true cause", "關鍵原因、癥結:「不是重點/不是主因」的說法", "v", "C1"], "falls apart": ["stops holding together under examination", "站不住腳、經不起檢驗", "p", "B2"], "Look closer and": ["imperative + 'and' used as a conditional: if you look closer, then…", "祈使句+and 表條件:「只要仔細一看,就…」", "c", "C1"], "Suppose": ["a way to open a hypothetical case: 'imagine, for the sake of argument, that…'", "假設:用來開啟假想情境的說法", "c", "B2"], "jumped to 2.1 tomorrow morning": ["past tense used for an unreal future — the past form signals that this will not actually happen", "以過去式表達不真實的未來:用過去形式標示這件事不會真的發生", "c", "C1"], "would have to": ["the form for a necessary condition inside an imagined situation", "在假設情境中表達必要條件的用法", "c", "B2"], "is projected to": ["the standard hedged form for official forecasts — states the estimate without promising it", "官方推估常用的保留語氣:陳述估計值但不擔保必然發生", "c", "B2"], "population momentum": ["a population keeps changing size for decades after the birth rate changes, because the number of potential mothers is already fixed", "人口慣性:生育率改變後,人口仍會依既定的育齡人數繼續變動數十年", "p", "C1"], "medium variant": ["the middle-assumption version of a projection, used as the working estimate", "中推估:採中間假設的版本,作為主要參考值", "p", "C1"], "by a fifth": ["by 20 percent — English often states falls as fractions", "減少五分之一(20%):英文常以分數表達增減幅度", "p", "B2"], "working-age population": ["everyone aged 15 to 64, whether or not they actually work", "工作年齡人口:15至64歲者,不論實際是否就業", "p", "B2"], "cut": ["a reduction in size or number", "減幅、削減量", "v", "B2"], "consolidate": ["to merge smaller units into fewer, larger ones", "整併:把小單位合併為較少、較大的單位", "v", "C1"], "repurposed": ["given a completely new use", "改作他用、轉型再利用", "v", "C1"], "recruiters": ["people whose job is to find and hire new staff", "招募人員、人資招聘", "v", "B2"], "pool": ["the total group available to choose from", "可供挑選的總人數、人才池", "v", "B2"], "growth industry": ["a sector that keeps expanding while others shrink", "成長型產業:他業萎縮時仍持續擴張的部門", "p", "B2"], "low point": ["the lowest position in a range", "最低點", "p", "B2"], "pointing": ["indicating a conclusion, without stating it outright", "指向(某個結論):暗示而非直說", "v", "B2"], "without much notice": ["without attracting attention", "在不太引人注意的情況下", "p", "C1"], "older one": ["'one' stands in for a noun already mentioned — here, 'an older Taiwan'", "one 代替前面提過的名詞:此處指「較年長的台灣」", "c", "C1"], "fieldwork": ["research done by observing and interviewing people where they actually live and work, not in a lab or from a dataset", "田野調查:直接到現場觀察與訪談,而非在實驗室或僅靠數據", "v", "C1"], "raises the obvious question": ["sets up the question any reader would now be asking — a writer's way of turning to the next point", "引出一個顯而易見的問題:作者用來轉入下一段論點的手法", "p", "C1"]};
+(function(){var ART=/^(a|an|the)\s+/i;var add={};
+  for(var k in VOCAB){if(ART.test(k)){var bare=k.replace(ART,'');if(bare&&!(bare in VOCAB)&&!(bare in add))add[bare]=VOCAB[k];}}
+  for(var b in add)VOCAB[b]=add[b];})();
+var TERMS = Object.keys(VOCAB).sort(function(a,b){return b.length-a.length;});
+function isWordChar(ch){return (ch>='a'&&ch<='z')||(ch>='A'&&ch<='Z')||(ch>='0'&&ch<='9');}
+function ciFind(text,term){var lt=text.toLowerCase(),lterm=term.toLowerCase();var idx=lt.indexOf(lterm);
+  while(idx!==-1){var b=idx>0?text.charAt(idx-1):'';var a=(idx+term.length<text.length)?text.charAt(idx+term.length):'';
+    if(!isWordChar(b)&&!isWordChar(a))return idx;idx=lt.indexOf(lterm,idx+1);}return -1;}
+function processTextNode(node){var text=node.nodeValue;if(!text||!/[A-Za-z]/.test(text))return;
+  var bestIdx=-1,bestTerm=null;
+  for(var i=0;i<TERMS.length;i++){var t=TERMS[i];var idx=ciFind(text,t);if(idx===-1)continue;
+    if(bestIdx===-1||idx<bestIdx||(idx===bestIdx&&t.length>bestTerm.length)){bestIdx=idx;bestTerm=t;}}
+  if(bestTerm===null)return;var e=VOCAB[bestTerm];var m=text.substr(bestIdx,bestTerm.length);
+  var pre=text.slice(0,bestIdx),post=text.slice(bestIdx+bestTerm.length);
+  var btn=document.createElement('span');btn.className='gl '+e[2];btn.setAttribute('role','button');btn.setAttribute('tabindex','0');
+  btn.setAttribute('data-t',e[2]);btn.setAttribute('data-w',m);btn.setAttribute('data-z',e[1]);btn.setAttribute('data-d',e[0]);btn.setAttribute('data-l',e[3]||'');
+  btn.setAttribute('aria-expanded','false');btn.textContent=m;
+  var p=node.parentNode;
+  if(pre)p.insertBefore(document.createTextNode(pre),node);
+  p.insertBefore(btn,node);var pn=document.createTextNode(post);p.insertBefore(pn,node);p.removeChild(node);
+  processTextNode(pn);}
+function linkify(){Array.prototype.forEach.call(document.querySelectorAll('article p, p.deck'),function(p){
+  var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null,false);var ns=[],n;
+  while((n=w.nextNode()))ns.push(n);for(var i=0;i<ns.length;i++){if(ns[i].parentNode)processTextNode(ns[i]);}});}
+
+var pop=document.getElementById('pop'),scrim=document.getElementById('scrim');
+var pT=document.getElementById('pop-tag'),pH=document.getElementById('pop-h'),pZ=document.getElementById('pop-zh'),pD=document.getElementById('pop-d'),pLv=document.getElementById('pop-lvl'),pArr=document.getElementById('pop-arrow');
+var LABEL={v:"Word 單字",p:"Phrase / idiom 片語 · 慣用語",c:"Grammar 文法",f:"Culture / context 文化補充"};
+var openBtn=null;
+function closePop(){pop.classList.remove('show');scrim.classList.remove('show');if(openBtn){openBtn.setAttribute('aria-expanded','false');openBtn=null;}}
+function openPop(btn){var t=btn.getAttribute('data-t');
+  pT.className='tag '+t;pT.textContent=LABEL[t];
+  pH.textContent=btn.getAttribute('data-w');pZ.textContent=btn.getAttribute('data-z');pD.textContent=btn.getAttribute('data-d');
+  var lv=btn.getAttribute('data-l');pLv.textContent=lv?('CEFR '+lv):'';
+  pop.classList.add('show');
+  if(window.matchMedia('(max-width:600px)').matches){scrim.classList.add('show');pArr.style.display='none';}
+  else{pArr.style.display='block';
+    var r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,sx=window.scrollX,sy=window.scrollY,vw=document.documentElement.clientWidth;
+    var left=sx+r.left+r.width/2-pw/2;left=Math.max(sx+10,Math.min(left,sx+vw-pw-10));
+    var top=sy+r.bottom+12,below=true;
+    if(r.bottom+12+ph>window.innerHeight && r.top-12-ph>0){top=sy+r.top-ph-12;below=false;}
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    var ax=sx+r.left+r.width/2-left-7;ax=Math.max(12,Math.min(ax,pw-26));
+    pArr.style.left=ax+'px';pArr.style.top=below?'-7px':(ph-7)+'px';}
+  btn.setAttribute('aria-expanded','true');openBtn=btn;}
+document.addEventListener('click',function(e){var btn=e.target.closest?e.target.closest('.gl'):null;
+  if(btn){e.stopPropagation();if(openBtn===btn){closePop();}else{closePop();openPop(btn);}return;}
+  if(pop.classList.contains('show')&&!pop.contains(e.target))closePop();});
+document.getElementById('popclose').addEventListener('click',closePop);
+scrim.addEventListener('click',closePop);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePop();return;}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gl')){e.preventDefault();if(openBtn===e.target){closePop();}else{closePop();openPop(e.target);}}});
+window.addEventListener('resize',closePop);
+
+function buildWordbank(){
+  var GROUPS=[["v","Words","單字"],["p","Phrases & idioms","片語 · 慣用語"],["c","Grammar","文法"],["f","Culture & context","文化補充"]];
+  var seen={},byType={v:[],p:[],c:[],f:[]};
+  for(var k in VOCAB){var e=VOCAB[k];var sig=e[2]+'|'+e[1]+'|'+e[0];if(seen[sig])continue;seen[sig]=1;byType[e[2]].push([k,e]);}
+  var html='';
+  GROUPS.forEach(function(G){var items=byType[G[0]];if(!items.length)return;
+    items.sort(function(a,b){return a[0].toLowerCase().localeCompare(b[0].toLowerCase());});
+    html+='<div class="wbhead '+G[0]+'"><span class="pip"></span>'+G[1]+' <span style="font-family:var(--han);font-weight:600">'+G[2]+'</span><span class="n">'+items.length+'</span></div><div class="wordbank">';
+    items.forEach(function(it){var e=it[1];html+='<div class="wb"><span class="t">'+it[0]+'</span> · <span class="z">'+e[1]+'</span><span class="x">'+e[0]+'</span></div>';});
+    html+='</div>';});
+  document.getElementById('wordbank').innerHTML=html;}
+
+buildWordbank(); linkify();
+</script>
+</body>
+</html>
